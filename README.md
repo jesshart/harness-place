@@ -25,4 +25,4 @@ The Codex marketplace lives at `.agents/plugins/marketplace.json`, and each plug
 
 | Plugin | Description |
 | ------ | ----------- |
-| `local` | Local harness utilities. Skills: `automating-rotations` (keeps a Boss/Developer/QA session team going past context limits) |
+| `local` | Local harness utilities. Skills: `automating-rotations` (keeps a Boss/Developer/QA session team going past context limits), `deciding` (decisions as a submit-back artifact form) |
