@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.mypy_cache/
+
+# Environment
+.env
+.env.*
+
+# Local agent state
+.claude/settings.local.json
+.claude/worktrees/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~

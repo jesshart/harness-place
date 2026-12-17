@@ -1,0 +1,16 @@
+{
+  "name": "harness-place",
+  "owner": {
+    "name": "Jesse Hartman"
+  },
+  "metadata": {
+    "description": "Jesse's plugins for Claude Code and Codex"
+  },
+  "plugins": [
+    {
+      "name": "local",
+      "source": "./local",
+      "description": "Jesse's local harness utilities"
+    }
+  ]
+}
