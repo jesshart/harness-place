@@ -24,7 +24,7 @@ The Boss session keeps a team going indefinitely. It measures how full every ses
 3. **Stop cleanly.** Between 60% and 70%, finish the current piece and commit it. Leave nothing half done, and don't start a large piece. If someone is in the 60s at a natural break, suggest rotating to the person in charge before they ask.
 4. **Check the handoff.** Read it before using it. It must name the current version, what's approved, what isn't, and who to report to. The replacement knows only what's in the file.
 5. **Launch the replacement.** At 70%, or earlier with a yes from the person in charge, run `claude-team <dev|qa|boss> "<TICKET>" --suffix "Handoff N" --bg --prompt '<resume-handoff> <abs path>  Start straight away. Report to "<Boss name>".'` from the ticket's worktree. The Boss replaces itself the same way, using `boss`.
-6. **Make it visible.** Open every new session in Rex: Boss on the left, Developer top right, QA bottom right. A background session nobody can see doesn't count.
+6. **Swap the pane.** Run [`scripts/rotate-pane.sh`](scripts/rotate-pane.sh) `"<old session name>" "<new session name>"` from the ticket's worktree. It puts the new session in the old one's Rex pane and closes the old pane only once the new one is verified on screen. Keep one pane per role (Boss left, Developer top right, QA bottom right). Don't build panes by hand with `rex run`: that is what kept leaving extra or wrong panes. A background session nobody can see doesn't count.
 7. **Hand over ownership.** Send each teammate one message naming the new session. The new session owns all edits or tests for its role. The old one answers questions only, so two sessions never change the same files.
 8. **Log and re-watch.** Add a line to `boss-state.md`, put the new names in the watch script, and go back to step 1.
 
@@ -38,6 +38,7 @@ When every role is due at once, use `claude-team space` to replace the whole tea
 - **Ask below 70%.** Standing permission covers launches at 70% or more. Below that, get a yes, or give the session small self-contained pieces until it reaches 70%.
 - **Never edit your own permissions.** Launching replacements unattended needs a settings rule that the person in charge adds themself (wording in REFERENCE.md). A Boss must not add or widen it.
 - **One owner per role.** After a hand-over, the old session is read-only.
+- **One pane per role, swapped by the script.** Rotate Developer and QA panes with `rotate-pane.sh` right after launch. Leave the old Boss's pane open until the person in charge says to close it, then the new Boss runs the script for it. Closing a pane doesn't stop the session (`claude attach <id>` brings it back).
 - **The loop lives in the handoff.** Every Boss handoff carries the goal in the person's words ("work and rotate as needed to complete this list", with a link to the list and what done means), the 60/70 marks, the launch command and the watch script, so the next Boss can create the one after it.
 - **Keep the watch alive.** A watch lasts 30 minutes at most. Restart it while anyone is working, and check by hand when nobody is.
 - **Close finished sessions.** Once nobody needs an old session's answers, stop it with `claude stop <ID>`.

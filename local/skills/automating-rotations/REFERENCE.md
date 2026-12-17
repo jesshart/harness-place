@@ -42,6 +42,29 @@ claude-team dev "<TICKET>" --suffix "Handoff 7" --bg \
 
 ## 3. Open sessions in Rex
 
+### Rotating one session: always use the script
+
+After launching a replacement, swap it into the old session's pane with the bundled script. Run it from the ticket's worktree:
+
+```bash
+<skill dir>/scripts/rotate-pane.sh "<old session name>" "<new session name>" [rex session]
+```
+
+1. It finds the pane showing the old session, and stops unless there is exactly one.
+2. It opens the new session next to it, unless it's already on screen.
+3. It checks that the new pane is showing the right session.
+4. It closes the old pane, and the new one takes its space.
+
+- Closing a pane doesn't stop the session. The old one keeps running, and `claude attach <id>` brings it back.
+- `DRY_RUN=1 rotate-pane.sh ...` closes nothing. It may still open the new pane.
+- The Rex session defaults to the repo's name, which is what `claude-team space` uses. Pass a third argument to use another.
+- Every `STOP:` means nothing was closed. Fix what it names (a duplicate pane, or a session name that doesn't match exactly) and rerun. Don't fall back to hand-built `rex run` panes.
+- Old Boss pane: leave it until the person in charge says to close it. Then the new Boss runs the script with the old and new Boss names.
+
+### Building a team window from scratch
+
+Only when no team window exists yet (prefer `claude-team space`, section 4):
+
 ```bash
 # a new window holding the Developer; prints its block ID
 rex window new -s <SESSION> team --cwd <WORKTREE> --interactive --focus=false --json -- claude attach <DEV_ID>
@@ -90,6 +113,7 @@ Aim for 50–100 lines. Link to longer files instead of copying them in. A new B
 | The Boss waits for the 70% alert while everyone sits in the 60s, so the person has to ask for the rotation | Check at every natural break, and suggest rotating before being asked |
 | The watch expires during a quiet spell and isn't restarted (it lasts 30 minutes at most) | Restart it while anyone is working. Check by hand when nobody is |
 | The new team starts in the background, where nobody can see it | Open every new session in Rex |
+| Hand-built panes pile up: old and new both on screen, or the new session in the wrong spot | Swap each pane with `scripts/rotate-pane.sh`, which verifies before it closes anything |
 | A session asks to hand over below 70%, which the permission doesn't cover | Give it small self-contained pieces until it reaches 70%, or get a yes |
 | Old sessions pile up | Once nobody needs their answers, close them with `claude stop <ID>` |
 
@@ -110,6 +134,8 @@ You are the Boss for <TICKET>. Goal: <GOAL>. Work and rotate as needed until it'
   `claude-team dev|qa|boss "<TICKET>" --suffix "Handoff N" --bg --prompt
   '<resume-handoff> PATH  Start straight away.'`
 - Open every new session in Rex: Boss left, Developer top right, QA bottom right.
+  After each launch, swap it into the old pane with the automating-rotations
+  skill's scripts/rotate-pane.sh "<old name>" "<new name>". Never hand-build panes.
 - Tell the team who took over. The old session answers questions only.
 - Put these rules in every Boss handoff, so the next Boss does the same.
 ```
